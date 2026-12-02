@@ -36,7 +36,9 @@ jobs:
           sudo apt install -y tarantool tarantool-dev
 
       - name: Install build requirements
-        run: sudo apt-get -y install libsasl2-dev libevent-dev libpcre3-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get -y install libsasl2-dev libevent-dev libpcre3-dev
 
       - run: cmake .
 

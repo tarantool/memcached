@@ -37,7 +37,9 @@ jobs:
           python-version: 3.9
 
       - name: Install build requirements
-        run: sudo apt-get -y install libsasl2-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get -y install libsasl2-dev
 
       - name: Install test requirements
         run: pip install -r test-run/requirements.txt

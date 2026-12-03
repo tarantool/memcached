@@ -16,7 +16,7 @@ jobs:
     runs-on: [ubuntu-24.04]
     steps:
       - name: Clone the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/memcached
           # Enable recursive submodules checkout as test-run git module is used
@@ -24,7 +24,7 @@ jobs:
           submodules: recursive
 
       - name: Setup Tarantool
-        uses: tarantool/setup-tarantool@v3
+        uses: tarantool/setup-tarantool@v4
         with:
           tarantool-version: ${{ matrix.tarantool-version }}
 
@@ -36,7 +36,7 @@ jobs:
       - run: cmake .
 
       - name: Setup Python 3 for tests
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: 3.9
 

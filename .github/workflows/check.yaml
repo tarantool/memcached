@@ -11,20 +11,16 @@ jobs:
       github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Setup Tarantool
-      uses: tarantool/setup-tarantool@v3
+      uses: tarantool/setup-tarantool@v4
       with:
-        tarantool-version: '3.3'
+        tarantool-version: '3.9'
+        tt-version: 'any'
 
     - name: Setup luacheck
-      run: |
-        sudo apt update
-        sudo apt install -y curl
-        curl -L https://tarantool.io/release/3/installer.sh | bash
-        sudo apt install -y tt
-        tt rocks install luacheck 0.25.0
+      run: tt rocks install luacheck 0.25.0
 
     - run: cmake -S . -B build
 

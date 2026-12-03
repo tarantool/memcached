@@ -23,17 +23,10 @@ jobs:
           # for running tests.
           submodules: recursive
 
-      - name: Setup Tarantool (version is not equal to latest 2.x)
-        if: matrix.tarantool-version != '2.x-latest'
+      - name: Setup Tarantool
         uses: tarantool/setup-tarantool@v3
         with:
           tarantool-version: ${{ matrix.tarantool-version }}
-
-      - name: Setup Tarantool 2.x (latest)
-        if: matrix.tarantool-version == '2.x-latest'
-        run: |
-          curl -L https://tarantool.io/pre-release/2/installer.sh | sudo bash
-          sudo apt install -y tarantool tarantool-dev
 
       - name: Install build requirements
         run: |

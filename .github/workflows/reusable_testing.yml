@@ -29,7 +29,7 @@ jobs:
       - name: Install tarantool
         # Now we're lucky: all dependencies are already installed. Check package
         # dependencies when migrating to other OS version.
-        run: sudo dpkg -i tarantool_*.deb tarantool-common_*.deb tarantool-dev_*.deb
+        run: sudo dpkg -i tarantool*.deb
 
       - name: Setup python3 for tests
         uses: actions/setup-python@v7
